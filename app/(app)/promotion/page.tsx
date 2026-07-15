@@ -34,9 +34,7 @@ export default function PromotionPage() {
           <p className="text-base font-semibold">승진 대상을 추정할 데이터가 없어요</p>
           <p className="mt-1 text-sm text-muted-foreground">먼저 조직·기초데이터를 업로드해주세요.</p>
         </div>
-        <Button asChild>
-          <Link href="/data">기초데이터 업로드하러 가기</Link>
-        </Button>
+        <Button render={<Link href="/data" />}>기초데이터 업로드하러 가기</Button>
       </div>
     )
   }

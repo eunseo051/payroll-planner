@@ -64,9 +64,7 @@ export default function SimulationPage() {
           <p className="text-base font-semibold">시뮬레이션할 데이터가 없어요</p>
           <p className="mt-1 text-sm text-muted-foreground">먼저 조직·기초데이터를 업로드해주세요.</p>
         </div>
-        <Button asChild>
-          <Link href="/data">기초데이터 업로드하러 가기</Link>
-        </Button>
+        <Button render={<Link href="/data" />}>기초데이터 업로드하러 가기</Button>
       </div>
     )
   }
@@ -75,6 +73,7 @@ export default function SimulationPage() {
     { key: 'name', label: '이름' },
     { key: 'dept', label: '부서' },
     { key: 'grade', label: '평가등급' },
+    { key: 'step', label: '호봉', num: true },
     { key: 'tenure', label: '근속(년)', num: true },
     { key: 'baseSalary', label: '현재연봉', num: true },
     { key: 'individualRate', label: '인상률', num: true },
@@ -95,7 +94,7 @@ export default function SimulationPage() {
               onChange={(e) => setSearch(e.target.value)}
               className="w-[180px]"
             />
-            <Select value={deptFilter} onValueChange={setDeptFilter}>
+            <Select value={deptFilter} onValueChange={(v) => setDeptFilter(v ?? 'all')}>
               <SelectTrigger className="w-[140px]">
                 <SelectValue placeholder="전체 부서" />
               </SelectTrigger>
@@ -140,6 +139,7 @@ export default function SimulationPage() {
                         {r.grade}
                       </Badge>
                     </TableCell>
+                    <TableCell className="text-right font-mono tabular-nums">{r.step ?? '-'}</TableCell>
                     <TableCell className="text-right font-mono tabular-nums">{r.tenure}</TableCell>
                     <TableCell className="text-right font-mono tabular-nums">{fmtWon(r.baseSalary)}</TableCell>
                     <TableCell className="text-right font-mono tabular-nums text-primary">

@@ -28,10 +28,10 @@ export function Topbar() {
     <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur-md md:px-6">
       {/* Mobile menu */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetTrigger asChild>
-          <Button variant="ghost" size="icon" className="lg:hidden" aria-label="메뉴 열기">
-            <Menu className="size-5" />
-          </Button>
+        <SheetTrigger
+          render={<Button variant="ghost" size="icon" className="lg:hidden" aria-label="메뉴 열기" />}
+        >
+          <Menu className="size-5" />
         </SheetTrigger>
         <SheetContent side="left" className="w-72 p-0">
           <SheetTitle className="sr-only">메뉴</SheetTitle>
