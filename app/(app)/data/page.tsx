@@ -9,9 +9,10 @@ import { Badge } from '@/components/ui/badge'
 import { useData } from '@/lib/store'
 import { readExcelFile, parseEmployeeExcel, downloadSampleTemplate, loadSampleData } from '@/lib/excel'
 import { fmtWon } from '@/lib/calc'
+import { calcTenure } from '@/lib/tenure'
 
 export default function DataPage() {
-  const { employees, setEmployees, fileName, setFileName, clearAll } = useData()
+  const { employees, setEmployees, fileName, setFileName, clearAll, params } = useData()
   const [status, setStatus] = useState<{ type: 'ok' | 'error'; msg: string } | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -100,7 +101,10 @@ export default function DataPage() {
                     <TableHead>직급</TableHead>
                     <TableHead className="text-right">호봉</TableHead>
                     <TableHead>평가등급</TableHead>
-                    <TableHead className="text-right">근속(년)</TableHead>
+                    <TableHead>입사일</TableHead>
+                    <TableHead>총근무기간</TableHead>
+                    <TableHead>현부서 근무기간</TableHead>
+                    <TableHead className="text-right">근속(년, 직접입력)</TableHead>
                     <TableHead className="text-right">현재연봉</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -113,6 +117,15 @@ export default function DataPage() {
                       <TableCell className="text-right font-mono tabular-nums">{e.step ?? '-'}</TableCell>
                       <TableCell>
                         <Badge variant="secondary">{e.grade}</Badge>
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
+                        {e.hireDate ?? '-'}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap text-sm">
+                        {calcTenure(e.hireDate, params.simulationBaseDate).label}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap text-sm">
+                        {calcTenure(e.departmentAssignedDate, params.simulationBaseDate).label}
                       </TableCell>
                       <TableCell className="text-right font-mono tabular-nums">{e.tenure}</TableCell>
                       <TableCell className="text-right font-mono tabular-nums">{fmtWon(e.baseSalary)}</TableCell>

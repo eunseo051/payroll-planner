@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { Calculator, FileDown } from 'lucide-react'
+import { Calculator, FileDown, AlertTriangle } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -74,10 +74,11 @@ export default function SimulationPage() {
     { key: 'dept', label: '부서' },
     { key: 'grade', label: '평가등급' },
     { key: 'step', label: '호봉', num: true },
+    { key: 'totalTenureLabel', label: '총근무기간' },
     { key: 'tenure', label: '근속(년)', num: true },
     { key: 'baseSalary', label: '현재연봉', num: true },
     { key: 'individualRate', label: '인상률', num: true },
-    { key: 'newSalary', label: '인상후연봉', num: true },
+    { key: 'newSalary', label: '인상후 연환산연봉', num: true },
     { key: 'monthlyPay', label: '이번달 예상급여', num: true },
     { key: 'laborCost', label: '개인 인건비', num: true },
   ]
@@ -132,7 +133,23 @@ export default function SimulationPage() {
               <TableBody>
                 {rows.map((r) => (
                   <TableRow key={r.id}>
-                    <TableCell className="whitespace-nowrap font-medium">{r.name}</TableCell>
+                    <TableCell className="whitespace-nowrap font-medium">
+                      <span className="inline-flex items-center gap-1.5">
+                        {r.name}
+                        {r.salarySource.startsWith('fallback') && (
+                          <AlertTriangle
+                            className="size-3.5 text-red-500"
+                            aria-label="봉급표 미매칭 — 업로드 연봉 그대로 사용"
+                          >
+                            <title>
+                              봉급표 미매칭 —{' '}
+                              {r.salarySource === 'fallback-no-position' ? '직급 정보 없음' : '해당 호봉 정보 없음'}
+                              , 업로드 연봉 그대로 사용
+                            </title>
+                          </AlertTriangle>
+                        )}
+                      </span>
+                    </TableCell>
                     <TableCell className="whitespace-nowrap">{r.dept}</TableCell>
                     <TableCell>
                       <Badge className={GRADE_STYLES[r.grade] ?? GRADE_STYLES.B} variant="secondary">
@@ -140,6 +157,9 @@ export default function SimulationPage() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right font-mono tabular-nums">{r.step ?? '-'}</TableCell>
+                    <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
+                      {r.totalTenureLabel}
+                    </TableCell>
                     <TableCell className="text-right font-mono tabular-nums">{r.tenure}</TableCell>
                     <TableCell className="text-right font-mono tabular-nums">{fmtWon(r.baseSalary)}</TableCell>
                     <TableCell className="text-right font-mono tabular-nums text-primary">

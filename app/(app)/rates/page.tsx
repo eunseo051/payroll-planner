@@ -55,7 +55,7 @@ export default function RatesPage() {
           <CardContent className="flex flex-col gap-5">
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div className="flex flex-col gap-2">
-                <Label>연도별 봉급표 자체 인상률 (%)</Label>
+                <Label>봉급표 인상률 가정치 (%)</Label>
                 <Input
                   type="number"
                   step="0.1"
@@ -63,7 +63,9 @@ export default function RatesPage() {
                   onChange={(e) => updateParams({ tableRaiseRate: (parseFloat(e.target.value) || 0) / 100 })}
                 />
                 <p className="text-xs text-muted-foreground">
-                  정부·기관 임금인상률처럼 봉급표 전체가 매년 오르는 비율이에요.
+                  아래 봉급표는 <b>올해 기준 1개 표</b>예요. 내년도 표를 따로 안 받았으니, 이 인상률만큼 표 전체가
+                  오른다고 가정해서 계산해요. 실제 내년도 봉급표를 받으면 이 가정치 방식 대신 별도 연도별 표
+                  구조로 바꿀 수 있어요.
                 </p>
               </div>
             </div>
@@ -242,6 +244,18 @@ export default function RatesPage() {
           <CardTitle className="text-sm font-semibold">승진 추정 기준</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <Label>시뮬레이션 기준일</Label>
+            <Input
+              type="date"
+              value={params.simulationBaseDate}
+              onChange={(e) => updateParams({ simulationBaseDate: e.target.value })}
+            />
+            <p className="text-xs text-muted-foreground">
+              입사일·부서발령일 기반 근무기간 계산의 기준 시점이에요. 미래 날짜로 바꾸면 그 시점 기준 근속으로
+              시뮬레이션할 수 있어요.
+            </p>
+          </div>
           <div className="flex flex-col gap-2">
             <Label>최소 근속연수</Label>
             <Input

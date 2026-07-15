@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useMemo } from 'react'
-import { Wallet, TrendingUp, PiggyBank, Award, Upload, Building2 } from 'lucide-react'
+import { Wallet, TrendingUp, PiggyBank, Award, Upload, Building2, AlertTriangle } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -51,15 +51,31 @@ export default function DashboardPage() {
         <p className="text-sm text-muted-foreground">{employees.length}명 · 기초 데이터 기준 실시간 계산 결과</p>
       </div>
 
+      {params.useStepSystem && summary.mismatchCount > 0 && (
+        <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+          <div>
+            <p className="font-medium">봉급표 미매칭 {summary.mismatchCount}명</p>
+            <p className="mt-0.5 text-xs text-red-700 dark:text-red-400">
+              직급 또는 호봉이 봉급표에 없어서 업로드된 연봉을 그대로 사용했어요(호봉제 계산 미적용). 조직·기초데이터
+              또는 급여 시뮬레이션 페이지에서 어떤 직원인지 확인할 수 있어요.
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">총 인건비</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">연환산 총 인건비</CardTitle>
             <Wallet className="size-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold tracking-tight">{fmtWon(summary.totalLaborCost)}</div>
             <p className="mt-1 text-xs text-muted-foreground">인당 평균 {fmtWon(summary.perEmployeeCost)}</p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground/70">
+              인상 반영 후 연봉 기준 연환산 추정치 (승급·입퇴사 시점은 미반영)
+            </p>
           </CardContent>
         </Card>
 

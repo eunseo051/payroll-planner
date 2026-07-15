@@ -18,8 +18,8 @@ export default function PromotionPage() {
     () =>
       computed
         .filter((e) => !e.isPromo)
-        .filter((e) => params.promoGrades.includes(e.grade) || e.tenure >= params.promoTenure - 1)
-        .sort((a, b) => b.tenure - a.tenure)
+        .filter((e) => params.promoGrades.includes(e.grade) || e.effectiveTenureYears >= params.promoTenure - 1)
+        .sort((a, b) => b.effectiveTenureYears - a.effectiveTenureYears)
         .slice(0, 10),
     [computed, params],
   )
@@ -68,7 +68,7 @@ export default function PromotionPage() {
                   <TableHead>부서</TableHead>
                   <TableHead>현 직급</TableHead>
                   <TableHead>평가등급</TableHead>
-                  <TableHead className="text-right">근속(년)</TableHead>
+                  <TableHead>근무기간</TableHead>
                   <TableHead className="text-right">인상 후 연봉</TableHead>
                 </TableRow>
               </TableHeader>
@@ -88,7 +88,7 @@ export default function PromotionPage() {
                     <TableCell>
                       <Badge variant="secondary">{e.grade}</Badge>
                     </TableCell>
-                    <TableCell className="text-right font-mono tabular-nums">{e.tenure}</TableCell>
+                    <TableCell className="whitespace-nowrap text-sm">{e.totalTenureLabel}</TableCell>
                     <TableCell className="text-right font-mono tabular-nums">{fmtWon(e.newSalary)}</TableCell>
                   </TableRow>
                 ))}
@@ -114,7 +114,7 @@ export default function PromotionPage() {
                     <TableHead>이름</TableHead>
                     <TableHead>부서</TableHead>
                     <TableHead>평가등급</TableHead>
-                    <TableHead className="text-right">근속(년)</TableHead>
+                    <TableHead>근무기간</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -125,7 +125,7 @@ export default function PromotionPage() {
                       <TableCell>
                         <Badge variant="outline">{e.grade}</Badge>
                       </TableCell>
-                      <TableCell className="text-right font-mono tabular-nums">{e.tenure}</TableCell>
+                      <TableCell className="whitespace-nowrap text-sm">{e.totalTenureLabel}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
